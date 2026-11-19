@@ -10,7 +10,7 @@ pnpm = "11"
 yarn = "1.22.22"
 node = "22"
 "npm:eslint" = "latest"
-ruby = "3.3.0"
+ruby = "3.3.14"
 terraform = "1.10.0"
 
 # Global npm packages (formerly `npm install -g`)
