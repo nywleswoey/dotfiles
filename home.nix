@@ -45,6 +45,15 @@ in
     };
     initContent = ''
       bindkey '^f' autosuggest-accept
+
+      # Up/Down cycle only through history entries starting with what is typed
+      autoload -U up-line-or-beginning-search down-line-or-beginning-search
+      zle -N up-line-or-beginning-search
+      zle -N down-line-or-beginning-search
+      bindkey '^[[A' up-line-or-beginning-search
+      bindkey '^[OA' up-line-or-beginning-search
+      bindkey '^[[B' down-line-or-beginning-search
+      bindkey '^[OB' down-line-or-beginning-search
       setopt HIST_REDUCE_BLANKS
       setopt HIST_VERIFY            # `!!` expands onto the line instead of running blind
       # Don't exit the shell on EOF. Some installers (pnpm and its supply-chain
